@@ -40,3 +40,11 @@ class Data{
     'food': 'Pizza',
   };
 }
+
+void main(){
+        Data data = Data();
+        FavoriteThings favorites = FavoriteThings.fromMap(data.myData);
+        favorites.printFavorites();
+
+}
+

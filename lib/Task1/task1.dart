@@ -38,3 +38,9 @@ class AboutMe {
     print('Is Student: ${isStudent ?? "Not provided"}');
   }
 }
+void main(){
+       AboutMe person = AboutMe();
+        person.setInformation();
+        person.printInfo();
+
+}

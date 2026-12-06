@@ -44,3 +44,9 @@ Main Actors: ${movie['mainActors']}
     }
   }
 }
+void main(){
+
+    Movies movies = Movies();
+    MovieManager movieManager = MovieManager(movies);
+    movieManager.searchMovie('Interstellar');
+}

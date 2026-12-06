@@ -102,3 +102,9 @@ class ViewTotal {
 }
 
 
+void main(){
+        ViewTotal view = ViewTotal();
+        view.printTotal();
+}
+
+

@@ -59,4 +59,11 @@ class StudentViewResults {
     }
   }
 }
+void main(){
+        StudentData studentData = StudentData();
+        Graderesults graderesults = Graderesults(studentData.students);
+        StudentViewResults studentViewResults = StudentViewResults();
+        studentViewResults.display(graderesults.getStudentResults());
+
+}
 
