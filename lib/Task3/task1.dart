@@ -7,16 +7,25 @@ void main() {
   int sum = 0;
   int largest = 0;
   int smallest = 0;
-  int overfifty = 0;
+  int overFiftyCount = 0;
   for (int i = 0; i < numbers.length; i++) {
-    print("Enter Number of element ${i+1}: ");
-    numbers[i] = int.parse(stdin.readLineSync()!);
+   int? validInput;
+
+  while (validInput == null) {
+    stdout.write("Enter Number of element ${i + 1}: ");
+    validInput = int.tryParse(stdin.readLineSync() ?? '');
+ 
+    if (validInput == null) {
+      print("Invalid input! Please enter numbers only.");
+    }
+  }
+
     sum += numbers[i];
     if (i == 0) {
       largest = numbers[i];
       smallest = numbers[i];
     }
-    (numbers[i] > 50) ? overfifty++ : overfifty;
+    (numbers[i] > 50) ? overFiftyCount++ : overFiftyCount;
     (numbers[i] % 2 == 0)
         ? evenNumbers.add(numbers[i])
         : oddNumbers.add(numbers[i]);
@@ -28,6 +37,6 @@ void main() {
   print('largest Number is = $largest');
   print('Smallest Number is = $smallest');
   print('Summation of Numbers is = $sum');
-  print('Average is = ${sum / 10}');
-  print('Number Greater than 50 = $overfifty');
+  print('Average is = ${sum / numbers.length}');
+  print('Number Greater than 50 = $overFiftyCount');
 }

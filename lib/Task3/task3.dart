@@ -15,9 +15,15 @@ void main() {
 List<int> readNumbers(int count) {
   List<int> nums = [];
   for (int i = 0; i < count; i++) {
-    print('Enter Number of Element ${i + 1}:');
-    int value = int.tryParse(stdin.readLineSync() ?? '') ?? 0;
-    nums.add(value);
+    int? validInput;
+    while (validInput == null) {
+      stdout.write("Enter Number of element ${i + 1}: ");
+      validInput = int.tryParse(stdin.readLineSync() ?? '');
+      if (validInput == null) {
+        print("Invalid input! Please enter numbers only.");
+      }
+    }
+    nums.add(validInput);
   }
   return nums;
 }
