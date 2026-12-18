@@ -15,7 +15,6 @@ void main() {
   var mostRepeated = wordCount.entries.reduce(
     (a, b) => a.value > b.value ? a : b,
   );
-// Count how many times each word appears.
   print('Frequencies: $wordCount');
   print('Unique words: ${wordCount.keys.toList()}');
   print('Total unique: ${wordCount.length}');

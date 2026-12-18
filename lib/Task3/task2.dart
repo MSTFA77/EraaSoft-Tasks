@@ -6,12 +6,10 @@ void main() {
     'iphone Duo': 150000,
     'iphone 16 Pro Max': 55237,
   };
-  // Print all products and prices.
   products.forEach((name, value) {
     print('The product is : $name\nPrice is : $value EGP');
   });
 
-  // Find the most expensive product.
   var mostExpensive = products.entries.reduce(
     (a, b) => a.value > b.value ? a : b,
   );
